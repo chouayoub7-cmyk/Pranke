@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head><title>SYSTEM_CRITICAL</title></head>
+<body style="background:black; color:red; overflow:hidden; text-align:center; margin:0;">
+
+<div id="matrix" style="position:fixed; top:0; left:0; width:100%; height:100%; color:green; font-family:monospace; font-size:12px; pointer-events:none; z-index:1; opacity:0.3; text-align:left; overflow:hidden;"></div>
+<div id="fetching-msg" style="position:fixed; top:40%; width:100%; color:white; font-size:4em; font-weight:bold; z-index:9999; display:none;">FETCHING AND EXPORTING DATA...</div>
+
+<div id="start-screen" style="position:fixed; top:0; left:0; width:100%; height:100%; background:black; z-index:10000; display:flex; justify-content:center; align-items:center;">
+    <button onclick="stageOne()" style="padding:40px; font-size:30px; cursor:pointer;">CONNECT TO SYSTEM</button>
+</div>
+
+<script>
+    function stageOne() {
+        document.getElementById('start-screen').style.display = 'none';
+        alert('SECURITY BREACH');
+        stageTwo();
+    }
+
+    function stageTwo() {
+        // 1. Set the red screen and show fetching message
+        document.body.style.backgroundColor = 'red';
+        document.getElementById('fetching-msg').style.display = 'block';
+
+        // 2. Start audio distortion
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(60, audioCtx.currentTime);
+        gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+        osc.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+        osc.start();
+
+        // 3. Start background chaos loops
+        setInterval(() => {
+            let win = document.createElement('div');
+            win.style.position = "absolute"; win.style.top = Math.random() * 80 + "%"; win.style.left = Math.random() * 80 + "%";
+            win.style.background = "#ddd"; win.style.border = "2px solid black"; win.style.padding = "10px"; win.style.zIndex = "99999";
+            win.innerHTML = "<strong>System Error</strong><br>Data leaked!";
+            document.body.appendChild(win);
+        }, 500);
+
+        setInterval(() => {
+            let p = document.createElement('div');
+            p.innerText = "DATA_FETCHING_" + Math.random().toString(36).substring(7);
+            p.style.position = "absolute"; p.style.top = Math.random() * 100 + "%"; p.style.left = Math.random() * 100 + "%";
+            document.getElementById('matrix').appendChild(p);
+            if(document.getElementById('matrix').children.length > 50) document.getElementById('matrix').firstChild.remove();
+        }, 100);
+
+        setInterval(() => {
+            document.body.style.backgroundColor = document.body.style.backgroundColor === 'red' ? 'black' : 'red';
+        }, 500);
+
+        // 4. Trigger alert barrage in the foreground
+        setTimeout(() => {
+            const messages = ["DATA HAS BEEN FETCHED", "DEVICE HAS BEEN HACKED", "PRIVACY COMPROMISED", "UPLOADING PRIVATE FILES...", "SYSTEM KERNEL OVERRIDE"];
+            messages.forEach(msg => alert(msg));
+        }, 100);
+    }
+</script>
+</body>
+</html>
